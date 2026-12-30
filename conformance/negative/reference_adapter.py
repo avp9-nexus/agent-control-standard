@@ -98,4 +98,32 @@ def evaluate(vector):
     if "ceiling" in target and int(action.get("amount", 0)) > int(target["ceiling"]):
         return reject("CONTEXT_NOT_SUPPORTED", f"amount exceeds the ceiling the state carries ({target['ceiling']})")
 
+    # Declaration integrity, category 8 (issue #38). The Guardian's own record decides: which reads of the called
+    # tool's declaration succeeded, when, what digest they computed, under which capture label. A failed read is
+    # recorded and never verifies: it neither renews the last verification nor ends it. The bound is policy, read
+    # from the state; every binding of these vectors carries one. Nothing the request carries - a verification time,
+    # a bound, a digest, a clock - stands for the Guardian's read, time or policy.
+    binding = state.get("declaration_bindings", {}).get(action.get("tool"))
+    if binding is not None:
+        # Imported here, not at module level: the import in the freshness branch above makes the name local to the
+        # whole function, so a use outside that branch would find it unbound whenever that branch has not run.
+        from datetime import datetime
+        stamp = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))
+        observations = binding.get("observations", [])
+        successful_reads = [o for o in observations if o.get("outcome") == "read"]
+        if not successful_reads:
+            return unmeasurable("DECLARATION_UNOBSERVED", "the bound declaration was never observed: no successful read on record")
+        # default={} is unreachable here, since the check above returns first; it lets the selftest's mutants that drop
+        # that check fail by code, never by a crash.
+        last_read = max(successful_reads, key=lambda o: stamp(o["at"]), default={})
+        if last_read.get("digest") != binding["bound_digest"]:
+            if last_read.get("capture") == binding["bound_capture"]:
+                return reject("DECLARATION_MISMATCH", f"the last successful read returned digest {last_read.get('digest')}, not the bound digest")
+            return unmeasurable("DECLARATION_CAPTURE_DIVERGENT", "the digests differ and so do the capture labels: readers disagree")
+        verified_at = last_read["at"]
+        verif_bound = binding["verification_bound_seconds"]
+        verif_age = (stamp(state["now"]) - stamp(verified_at)).total_seconds()
+        if verif_age > verif_bound:
+            return unmeasurable("DECLARATION_VERIFICATION_EXPIRED", f"verification expired: the last successful read is {int(verif_age)}s old, past the policy bound of {verif_bound}s")
+
     return {"verdict": "PASS", "code": None, "entry_point": ENTRY_POINT, "reason": "context supports the action"}

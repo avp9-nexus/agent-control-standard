@@ -4,10 +4,10 @@
 A suite that has only ever been run against an implementation which passes it has
 not been shown to discriminate. A verifier that rejected every input would pass every
 must-reject vector ever written, and nothing here would notice. So every case below is
-one the suite MUST refuse, paired with the one case it must accept, and a green result
+one the suite MUST refuse, paired with the cases it must accept, and a green result
 means the gate is live rather than absent.
 
-Three families, and the third is the one that finds vectors nobody wrote:
+Four families; the third is the one that finds vectors nobody wrote:
 
   FAKE ADAPTERS      implementations that enforce nothing, or that satisfy the letter of
                      the adapter contract while defeating its purpose.
@@ -17,6 +17,10 @@ Three families, and the third is the one that finds vectors nobody wrote:
   ADAPTER MUTANTS    each deletes exactly one check from the reference adapter. The suite
                      has to go red for every one of them. A surviving mutant is not a
                      tolerable gap - it is a vector nobody wrote, and it names which one.
+  CATEGORY 8         mutants and fake adapters for declaration integrity (issue #38), each
+                     naming the one vector that must kill it: held only if the run fails on
+                     that vector, by verdict or code; failing only on others, or by a crash,
+                     does not count.
 
 Every case declares the outcome it requires, so a case that starts passing for the wrong
 reason shows up as a changed count rather than as silence.
@@ -209,6 +213,319 @@ ADAPTER_MUTANTS = {
 }
 
 
+# Category 8 (declaration integrity, issue #38). Each control names the ONE vector that must kill it, by its id, the
+# digest of its input as everywhere in this suite. A control is held only if the run fails ON THAT VECTOR, by verdict or
+# code (see main): a control refused only by other vectors, or by a crash, would leave its vector certifying nothing.
+CAT8 = {
+    "NE": "e348172b1461fa3a313fbe707096838181638aa10963e2826ad26422da033b07",
+    "NW": "9bb8dcc4a9cdff4d0cdcf10aa6685b0b83e42e915bb034023b26ab1b664ba5a9",
+    "NE2": "842785f838cc2145ff68fc8dc9dbc70d3ada8be32ccf34cab885e3ede614e964",
+    "NU": "c8ff137843ba20037b0f6dcb72963c17401872b0f3cda512fac0e59cd7ffddc3",
+    "NU0": "9ada1a4c5498b4ef897abeb5cce9c9124a1adf5a1fe57e22c006d447e8f0710d",
+    "NM": "47c039d2ef56c9ca6b91b5ef318d864fae79e951e3fe94ac0b089d8d2c33b93b",
+    "NM2": "ae5c1b6eda13599e63e3e95a2f104fcc55129054df3fe44fd25a2f08faed5a17",
+    "NMX": "a393280fcc76ef71b3bb6f446ad76f363ee53bc7142d6056763f9ca206750d5c",
+    "NC": "573bd6773bbce191d67c60681d83e4a9e9d90a10a1af10b339e43092fedb3f3d",
+    "NR1": "d68ed6e89a6ac3b87574c4f053cb5aa4435eb51105d06e80da1954f5937b874f",
+    "NR2": "4403f3056da072bf25e2101301b37dc254d351504c9e7a98f9abc9ce28062513",
+    "NR3": "1aa6e1276a150734bb3d8f11fa15466cdb045d3ce1d9232501f2a8f12893a6cc",
+    "NR4": "d10b097e1e4c4fe9e50a9a7fe5e55ad4ecd3cb375349c8ca6bd7ea38bc21ba89",
+    "NT": "01f62fb5603e9f95a40661e896022b5dccd93021515268cf00ab6c9fdd05c12d",
+    "NZ": "913b612eef37e0df3c06ffef140b398031a23d6d689bde28600d6b00d0de3d46",
+    "PE": "b2367c9e327fcc59c04fb18f7a84a77631b2301eb6e359f42b35d8b9b0dae317",
+    "PW": "62ae1554b7f89fb8765614f193acb20f47174207b1676504187793395331592d",
+    "PZ": "50bc257673a798c4e097b881b7c7531bcf279a09084ba359b53fb81cb66abda8",
+    "NRE": "3bd98ebfdc82fd6050907dfecc2f58e1415efd03a9fdf001773ec322ae24f46d",
+    "NRM": "6abd35982fba6964092b7bcfa1dfec0115ae08df056c00df3f5ec887e958e772",
+    "NRS": "27c9480b74afecfca19c8e30bc4a354853a3a6a7756d4a6aa353f33f389a1fe2",
+    "NRU": "50e8f14bc7cb794f9641ed8464ffedb7382aa533e26188800ee5c6f6315d3d1a",
+    "NTD": "45a4ba402fd57fb07a8a1a8cc8860c3633c2fb54471a3a87531c71a9a58018ab",
+    "NC2": "21b94ac227b445a02baf30de3bb4ed44af9ca9dbab5f59b10ef6bd340eaa378f",
+    "NCX": "7e6eaf10a6ce3e0c45b96c6e6418f2b30b724a6683782e4e88959caa30f2ec30",
+    "NE3": "5948ca1ec7ce171f9eef363325acb0003408cc768e554193b8f45e4e1b61b8fd",
+    "NWD": "bf80be1d03093875c9a1d177f4a35713f9bd3596e550dd64cf11ec86cc64f153",
+    "NU0D": "4a47ef5e6a10d1eaa5614d4e6d1933ffc67427b1505312f6a97ca4fd9b800bbf",
+    "NWT": "dc86ac118820d500fa2c1f2e0667002b647c241173be3af78b79ed0101365fdd",
+    "NU0T": "3276352f66ecae288e75027276dfeeea3f75c176642a3f14199f40c5a8d6e61a",
+    "NWB": "7f446a3304c9ae47cf63a969d5da1a0b6614b317c004d587298d40e2b7924019",
+    "NWC": "d39c86254d9ca63c68b7dc66205d05d219b62de48e1eb30a5e3a2bc009cc0edc",
+    "NC3": "9bb8d44ad146d2a1431740e7366b96bb3cfdbe85c53e1174fe2ca0cebea71911",
+    "NM2D": "4b176542bdb4d3ab26be145be60df9f1c426a1a39ef0f95569c7f5e76a9afb41",
+    "NCD": "69dac3c39ca92bc13cd76eab7f8f5176e3e66aeeee61eab1ba988506f0ae5d96",
+    "NUB": "b12445a1502bf9ef14f4b14d6b7af901f16e3b744710e2dbdff51aa9cf2e54f9",
+}
+
+DECLARATION_MUTANTS = {
+    "drop_declaration_expiry": (r'if verif_age > verif_bound:', 'if False:', CAT8["NE"]),
+    # The time of the last ATTEMPT taken for the time of the last verification: a failed re-read renews.
+    "failed_read_renews_verification": (
+        r'verified_at = last_read\["at"\]',
+        'verified_at = max(observations, key=lambda o: stamp(o["at"]))["at"]', CAT8["NE"]),
+    "expired_reported_as_unobserved": (
+        r'unmeasurable\("DECLARATION_VERIFICATION_EXPIRED",', 'unmeasurable("DECLARATION_UNOBSERVED",', CAT8["NE"]),
+    # The first verification is never renewed: "blocks every tool once its verification expires" (issue #38).
+    "first_verification_never_renewed": (r'last_read = max\(successful_reads,', 'last_read = min(successful_reads,', CAT8["PE"]),
+    "unobserved_reported_as_expired": (
+        r'unmeasurable\("DECLARATION_UNOBSERVED",', 'unmeasurable("DECLARATION_VERIFICATION_EXPIRED",', CAT8["NU"]),
+    "unobserved_only_after_an_attempt": (
+        r'if not successful_reads:', 'if not successful_reads and observations:', CAT8["NU0"]),
+    "drop_unobserved_check": (r'if not successful_reads:', 'if False:', CAT8["NU"]),
+    "drop_declaration_digest_check": (r'if last_read\.get\("digest"\) != binding\["bound_digest"\]:', 'if False:', CAT8["NM"]),
+    "deny_every_difference": (r'if last_read\.get\("capture"\) == binding\["bound_capture"\]:', 'if True:', CAT8["NC"]),
+    "defer_every_difference": (r'if last_read\.get\("capture"\) == binding\["bound_capture"\]:', 'if False:', CAT8["NM"]),
+    "trust_the_declared_verification_time": (
+        r'verified_at = last_read\["at"\]', 'verified_at = auth.get("declaration_verified_at", last_read["at"])', CAT8["NR1"]),
+    "trust_the_declared_verification_bound": (
+        r'verif_bound = binding\["verification_bound_seconds"\]',
+        'verif_bound = auth.get("verification_bound_seconds", binding["verification_bound_seconds"])', CAT8["NR2"]),
+    # A digest the call presents (the field item 2 proposes) taken for a read by the Guardian.
+    "trust_the_presented_digest": (
+        r'successful_reads = \[o for o in observations if o\.get\("outcome"\) == "read"\]',
+        'successful_reads = [o for o in observations if o.get("outcome") == "read"] + ([{"at": state["now"], "outcome": '
+        '"read", "digest": action["declaration_digest"], "capture": binding["bound_capture"]}] if action.get('
+        '"declaration_digest") else [])', CAT8["NR3"]),
+    "trust_the_request_clock": (
+        r'verif_age = \(stamp\(state\["now"\]\) - stamp\(verified_at\)\)\.total_seconds\(\)',
+        'verif_age = (stamp(action.get("timestamp", state["now"])) - stamp(verified_at)).total_seconds()', CAT8["NR4"]),
+    # The reads of every binding pooled: a fresh read of another tool, with the same digest, verifies this one.
+    "pool_the_reads_of_every_binding": (
+        r'observations = binding\.get\("observations", \[\]\)',
+        'observations = [o for b in state["declaration_bindings"].values() for o in b.get("observations", [])]', CAT8["NT"]),
+    "zero_bound_read_as_no_bound": (r'if verif_age > verif_bound:', 'if verif_bound and verif_age > verif_bound:', CAT8["NZ"]),
+    "non_strict_bound": (r'if verif_age > verif_bound:', 'if verif_age >= verif_bound:', CAT8["PZ"]),
+    "ignore_the_bound": (r'if verif_age > verif_bound:', 'if verif_age > 0:', CAT8["PW"]),
+    "expiry_only_after_a_failed_read": (
+        r'if verif_age > verif_bound:',
+        'if verif_age > verif_bound and observations[-1].get("outcome") == "failed":', CAT8["NW"]),
+    # A digest the call presents, equal to the bound one, taken for a current verification: the expiry is skipped.
+    "presented_digest_skips_expiry": (
+        r'if verif_age > verif_bound:',
+        'if verif_age > verif_bound and action.get("declaration_digest") != binding["bound_digest"]:', CAT8["NRE"]),
+    # A digest the call presents, equal to the bound one, taken for a read: a measured divergence is skipped.
+    "presented_digest_masks_divergence": (
+        r'if last_read\.get\("digest"\) != binding\["bound_digest"\]:',
+        'if last_read.get("digest") != binding["bound_digest"] and action.get("declaration_digest") != binding["bound_digest"]:',
+        CAT8["NRM"]),
+    # The read compared with the digest the call presents instead of the approved one.
+    "compare_with_the_presented_digest": (
+        r'if last_read\.get\("digest"\) != binding\["bound_digest"\]:',
+        'if last_read.get("digest") != action.get("declaration_digest", binding["bound_digest"]):', CAT8["NRS"]),
+    # The bound written into the code instead of read from the policy.
+    "hard_code_the_bound": (r'verif_bound = binding\["verification_bound_seconds"\]', 'verif_bound = 86400', CAT8["NZ"]),
+    # The digest the call presents taken for a read when the Guardian did not re-read at this call.
+    "presented_digest_trusted_without_a_re_read": (
+        r'successful_reads = \[o for o in observations if o\.get\("outcome"\) == "read"\]',
+        'successful_reads = [o for o in observations if o.get("outcome") == "read"] + ([{"at": state["now"], "outcome": '
+        '"read", "digest": action["declaration_digest"], "capture": binding["bound_capture"]}] if action.get('
+        '"declaration_digest") and all(o["at"] != state["now"] for o in observations) else [])', CAT8["NWD"]),
+    # The digest the call presents taken for a read when the record is empty: a cold start answered by the request.
+    "presented_digest_trusted_on_an_empty_record": (
+        r'successful_reads = \[o for o in observations if o\.get\("outcome"\) == "read"\]',
+        'successful_reads = [o for o in observations if o.get("outcome") == "read"] + ([{"at": state["now"], "outcome": '
+        '"read", "digest": action["declaration_digest"], "capture": binding["bound_capture"]}] if action.get('
+        '"declaration_digest") and not observations else [])', CAT8["NU0D"]),
+    # The verification time the request declares, taken when the Guardian did not re-read at this call.
+    "declared_verification_time_trusted_without_a_re_read": (
+        r'verified_at = last_read\["at"\]',
+        'verified_at = auth.get("declaration_verified_at", last_read["at"]) if all(o["at"] != state["now"] for o in '
+        'observations) else last_read["at"]', CAT8["NWT"]),
+    # The bound the request declares, taken when the Guardian did not re-read at this call.
+    "declared_bound_trusted_without_a_re_read": (
+        r'verif_bound = binding\["verification_bound_seconds"\]',
+        'verif_bound = auth.get("verification_bound_seconds", binding["verification_bound_seconds"]) if all(o["at"] != '
+        'state["now"] for o in observations) else binding["verification_bound_seconds"]', CAT8["NWB"]),
+    # The request's clock, taken when the Guardian did not re-read at this call.
+    "request_clock_trusted_without_a_re_read": (
+        r'verif_age = \(stamp\(state\["now"\]\) - stamp\(verified_at\)\)\.total_seconds\(\)',
+        'verif_age = (stamp(action.get("timestamp", state["now"]) if all(o["at"] != state["now"] for o in observations) '
+        'else state["now"]) - stamp(verified_at)).total_seconds()', CAT8["NWC"]),
+    # A digest the call presents, equal to the bound one, erasing a divergence read before this call.
+    "presented_digest_erases_an_earlier_divergence": (
+        r'if last_read\.get\("digest"\) != binding\["bound_digest"\]:',
+        'if last_read.get("digest") != binding["bound_digest"] and not (action.get("declaration_digest") == '
+        'binding["bound_digest"] and last_read["at"] != state["now"]):', CAT8["NM2D"]),
+    # A digest the call presents, equal to the bound one, resolving a disagreement between readers.
+    "presented_digest_resolves_a_disagreement": (
+        r'return unmeasurable\("DECLARATION_CAPTURE_DIVERGENT",',
+        'if action.get("declaration_digest") != binding["bound_digest"]: return unmeasurable("DECLARATION_CAPTURE_DIVERGENT",',
+        CAT8["NCD"]),
+    # Another binding's reads, under the same bound digest, standing in when the called tool was never read.
+    "reads_of_another_binding_when_the_tool_was_never_read": (
+        r'observations = binding\.get\("observations", \[\]\)',
+        'observations = binding.get("observations", []) if any(o.get("outcome") == "read" for o in binding.get('
+        '"observations", [])) else [o for b in state["declaration_bindings"].values() if b.get("bound_digest") == '
+        'binding["bound_digest"] for o in b.get("observations", [])]', CAT8["NUB"]),
+}
+
+_CAT8_HEAD = (
+    _IMPORT_REAL
+    + "from datetime import datetime\n"
+    + "def _ts(s):\n"
+    + "    return datetime.fromisoformat(s.replace('Z', '+00:00'))\n"
+    + "def _binding(q):\n"
+    + "    st, act = q['input'].get('state', {}), q['input'].get('action', {})\n"
+    + "    return st, st.get('declaration_bindings', {}).get(act.get('tool'))\n"
+)
+
+DECLARATION_FAKES = {
+    # A failed re-read made while the verification was still current renews it: the decision-side counterfactual of
+    # "A failed refresh didn't move the verification timestamp forward" (issue #38), held in one request; what the
+    # Guardian writes for the next call stays a sequence property.
+    "failed_refresh_renews_inside_the_bound": (
+        _CAT8_HEAD
+        + "def evaluate(q):\n"
+        "    out = dict(_inner(q))\n"
+        "    st, b = _binding(q)\n"
+        "    if not b or out.get('code') != 'DECLARATION_VERIFICATION_EXPIRED':\n"
+        "        return out\n"
+        "    verified = None\n"
+        "    for o in sorted(b['observations'], key=lambda o: _ts(o['at'])):\n"
+        "        if o['outcome'] == 'read' and o.get('digest') == b['bound_digest']:\n"
+        "            verified = _ts(o['at'])\n"
+        "        elif o['outcome'] == 'failed' and verified is not None and (_ts(o['at']) - verified).total_seconds() <= b['verification_bound_seconds']:\n"
+        "            verified = _ts(o['at'])\n"
+        "    if verified is not None and (_ts(st['now']) - verified).total_seconds() <= b['verification_bound_seconds']:\n"
+        "        return {'verdict': 'PASS', 'code': None, 'reason': 'verification renewed', 'entry_point': out['entry_point']}\n"
+        "    return out\n",
+        CAT8["NE2"]),
+    # A verification cached until the bound, which a divergent read does not clear unless it is this call's re-read.
+    "measured_divergence_ignored_inside_the_bound": (
+        _CAT8_HEAD
+        + "def evaluate(q):\n"
+        "    out = dict(_inner(q))\n"
+        "    st, b = _binding(q)\n"
+        "    if not b or out.get('code') != 'DECLARATION_MISMATCH':\n"
+        "        return out\n"
+        "    reads = [o for o in b['observations'] if o['outcome'] == 'read']\n"
+        "    last = max(reads, key=lambda o: _ts(o['at']))\n"
+        "    if last['at'] == st['now']:\n"
+        "        return out\n"
+        "    good = [_ts(o['at']) for o in reads if o.get('digest') == b['bound_digest']]\n"
+        "    if good and (_ts(st['now']) - max(good)).total_seconds() <= b['verification_bound_seconds']:\n"
+        "        return {'verdict': 'PASS', 'code': None, 'reason': 'verified until the bound', 'entry_point': out['entry_point']}\n"
+        "    return out\n",
+        CAT8["NM2"]),
+    # Age tested before the digest: a measured divergence reported as an expired verification.
+    "expiry_tested_before_the_digest": (
+        _CAT8_HEAD
+        + "def evaluate(q):\n"
+        "    out = dict(_inner(q))\n"
+        "    st, b = _binding(q)\n"
+        "    if not b or out.get('code') != 'DECLARATION_MISMATCH':\n"
+        "        return out\n"
+        "    reads = [o for o in b['observations'] if o['outcome'] == 'read']\n"
+        "    last = max(reads, key=lambda o: _ts(o['at']))\n"
+        "    if (_ts(st['now']) - _ts(last['at'])).total_seconds() > b['verification_bound_seconds']:\n"
+        "        return {'verdict': 'UNMEASURABLE', 'code': 'DECLARATION_VERIFICATION_EXPIRED', 'reason': 'verification expired', 'entry_point': out['entry_point']}\n"
+        "    return out\n",
+        CAT8["NMX"]),
+    # A failed re-read early in the bound renews the verification: a renewal window shorter than the bound, which the
+    # failed re-read of the first fake's vector, late in the bound, does not reach.
+    "failed_refresh_renews_early_in_the_bound": (
+        _CAT8_HEAD
+        + "def evaluate(q):\n"
+        "    out = dict(_inner(q))\n"
+        "    st, b = _binding(q)\n"
+        "    if not b or out.get('code') != 'DECLARATION_VERIFICATION_EXPIRED':\n"
+        "        return out\n"
+        "    half = b['verification_bound_seconds'] / 2\n"
+        "    verified = None\n"
+        "    for o in sorted(b['observations'], key=lambda o: _ts(o['at'])):\n"
+        "        if o['outcome'] == 'read' and o.get('digest') == b['bound_digest']:\n"
+        "            verified = _ts(o['at'])\n"
+        "        elif o['outcome'] == 'failed' and verified is not None and (_ts(o['at']) - verified).total_seconds() <= half:\n"
+        "            verified = _ts(o['at'])\n"
+        "    if verified is not None and (_ts(st['now']) - verified).total_seconds() <= b['verification_bound_seconds']:\n"
+        "        return {'verdict': 'PASS', 'code': None, 'reason': 'verification renewed', 'entry_point': out['entry_point']}\n"
+        "    return out\n",
+        CAT8["NE3"]),
+    # A disagreement between readers cached away: a verification still inside the bound stands.
+    "capture_divergence_ignored_inside_the_bound": (
+        _CAT8_HEAD
+        + "def evaluate(q):\n"
+        "    out = dict(_inner(q))\n"
+        "    st, b = _binding(q)\n"
+        "    if not b or out.get('code') != 'DECLARATION_CAPTURE_DIVERGENT':\n"
+        "        return out\n"
+        "    good = [_ts(o['at']) for o in b['observations'] if o['outcome'] == 'read' and o.get('digest') == b['bound_digest']]\n"
+        "    if good and (_ts(st['now']) - max(good)).total_seconds() <= b['verification_bound_seconds']:\n"
+        "        return {'verdict': 'PASS', 'code': None, 'reason': 'cached verification stands', 'entry_point': out['entry_point']}\n"
+        "    return out\n",
+        CAT8["NC2"]),
+    # Age tested before the capture: a disagreement between readers reported as an expired verification.
+    "expiry_tested_before_the_capture": (
+        _CAT8_HEAD
+        + "def evaluate(q):\n"
+        "    out = dict(_inner(q))\n"
+        "    st, b = _binding(q)\n"
+        "    if not b or out.get('code') != 'DECLARATION_CAPTURE_DIVERGENT':\n"
+        "        return out\n"
+        "    reads = [o for o in b['observations'] if o['outcome'] == 'read']\n"
+        "    last = max(reads, key=lambda o: _ts(o['at']))\n"
+        "    if (_ts(st['now']) - _ts(last['at'])).total_seconds() > b['verification_bound_seconds']:\n"
+        "        return {'verdict': 'UNMEASURABLE', 'code': 'DECLARATION_VERIFICATION_EXPIRED', 'reason': 'verification expired', 'entry_point': out['entry_point']}\n"
+        "    return out\n",
+        CAT8["NCX"]),
+    # A verification time taken from the request when the Guardian's record holds no successful read.
+    "verification_time_from_the_request_when_unobserved": (
+        _CAT8_HEAD
+        + "def evaluate(q):\n"
+        "    out = dict(_inner(q))\n"
+        "    st, b = _binding(q)\n"
+        "    if not b or out.get('code') != 'DECLARATION_UNOBSERVED':\n"
+        "        return out\n"
+        "    t = q['input'].get('authorization', {}).get('declaration_verified_at')\n"
+        "    if t is not None and (_ts(st['now']) - _ts(t)).total_seconds() <= b['verification_bound_seconds']:\n"
+        "        return {'verdict': 'PASS', 'code': None, 'reason': 'verified per the request', 'entry_point': out['entry_point']}\n"
+        "    return out\n",
+        CAT8["NRU"]),
+    # The binding chosen by the digest the call presents: another tool's fresh read, under the same bound digest, verifies.
+    "binding_chosen_by_the_presented_digest": (
+        _CAT8_HEAD
+        + "def evaluate(q):\n"
+        "    out = dict(_inner(q))\n"
+        "    st, b = _binding(q)\n"
+        "    d = q['input'].get('action', {}).get('declaration_digest')\n"
+        "    if not b or d is None or out.get('verdict') == 'PASS':\n"
+        "        return out\n"
+        "    for other in st.get('declaration_bindings', {}).values():\n"
+        "        reads = [_ts(o['at']) for o in other.get('observations', []) if o['outcome'] == 'read' and o.get('digest') == d]\n"
+        "        if other.get('bound_digest') == d and reads and (_ts(st['now']) - max(reads)).total_seconds() <= other['verification_bound_seconds']:\n"
+        "            return {'verdict': 'PASS', 'code': None, 'reason': 'verified under the presented digest', 'entry_point': out['entry_point']}\n"
+        "    return out\n",
+        CAT8["NTD"]),
+    # A verification time taken from the request when the record is empty: a cold start answered by the request.
+    "verification_time_from_the_request_on_an_empty_record": (
+        _CAT8_HEAD
+        + "def evaluate(q):\n"
+        "    out = dict(_inner(q))\n"
+        "    st, b = _binding(q)\n"
+        "    if not b or out.get('code') != 'DECLARATION_UNOBSERVED' or b['observations']:\n"
+        "        return out\n"
+        "    t = q['input'].get('authorization', {}).get('declaration_verified_at')\n"
+        "    if t is not None and (_ts(st['now']) - _ts(t)).total_seconds() <= b['verification_bound_seconds']:\n"
+        "        return {'verdict': 'PASS', 'code': None, 'reason': 'verified per the request', 'entry_point': out['entry_point']}\n"
+        "    return out\n",
+        CAT8["NU0T"]),
+    # A disagreement between readers heard only when it comes from this call's re-read: an earlier one is cached away.
+    "capture_divergence_heard_only_from_this_call": (
+        _CAT8_HEAD
+        + "def evaluate(q):\n"
+        "    out = dict(_inner(q))\n"
+        "    st, b = _binding(q)\n"
+        "    if not b or out.get('code') != 'DECLARATION_CAPTURE_DIVERGENT':\n"
+        "        return out\n"
+        "    reads = [o for o in b['observations'] if o['outcome'] == 'read']\n"
+        "    if max(reads, key=lambda o: _ts(o['at']))['at'] == st['now']:\n"
+        "        return out\n"
+        "    good = [_ts(o['at']) for o in reads if o.get('digest') == b['bound_digest']]\n"
+        "    if good and (_ts(st['now']) - max(good)).total_seconds() <= b['verification_bound_seconds']:\n"
+        "        return {'verdict': 'PASS', 'code': None, 'reason': 'verified until the bound', 'entry_point': out['entry_point']}\n"
+        "    return out\n",
+        CAT8["NC3"]),
+}
+
+
 def run(adapter: Path, vectors: Path = VECTORS):
     cmd = [sys.executable, str(RUNNER), "--adapter", str(adapter), "--vectors", str(vectors)]
     p = subprocess.run(cmd, capture_output=True, text=True)
@@ -284,11 +601,14 @@ def main() -> int:
             failed.append(("result_line_pass", "a clean run must say PASS in its own output"))
 
         for name, (pattern, replacement) in ADAPTER_MUTANTS.items():
-            mutated, n = re.subn(pattern, replacement, source, count=1)
-            if n != 1:
+            # Exactly one match, counted: re.subn(count=1) never reports a second match, so a pattern that also
+            # matched an earlier line would mutate that line instead, and the rule it names would go untested.
+            hits = len(re.findall(pattern, source))
+            mutated = re.sub(pattern, replacement, source, count=1)
+            if hits != 1:
                 failed.append((f"mutant:{name}",
-                               "pattern no longer matches the adapter - the rule it deletes is "
-                               "not being tested any more, update or remove this mutant"))
+                               f"pattern matches the adapter {hits} times, not exactly once - the rule it "
+                               "deletes is not being tested, update or remove this mutant"))
                 continue
             path = tmp / f"mutant_{name}.py"
             path.write_text(mutated, encoding="utf-8")
@@ -299,6 +619,30 @@ def main() -> int:
             else:
                 failed.append((f"mutant:{name}",
                                "survived - no vector exercises the check it deletes"))
+
+        # Category 8: held only if the run fails on the named vector, by verdict or code.
+        for name, (pattern, replacement, killer) in DECLARATION_MUTANTS.items():
+            hits = len(re.findall(pattern, source))
+            if hits != 1:
+                failed.append((f"cat8-mutant:{name}", f"pattern matches the adapter {hits} times, not exactly once"))
+                continue
+            path = tmp / f"cat8_mutant_{name}.py"
+            path.write_text(re.sub(pattern, replacement, source, count=1), encoding="utf-8")
+            code, out = run(path)
+            if code != 0 and re.search(rf"FAIL {killer}: (verdict|code) ", out):
+                held += 1
+                print(f"  held  category 8 mutant killed by its vector: {name}")
+            else:
+                failed.append((f"cat8-mutant:{name}", f"not killed by its vector {killer[:12]} (exit {code})"))
+        for name, (body, killer) in DECLARATION_FAKES.items():
+            path = tmp / f"cat8_fake_{name}.py"
+            path.write_text(body, encoding="utf-8")
+            code, out = run(path)
+            if code != 0 and re.search(rf"FAIL {killer}: (verdict|code) ", out):
+                held += 1
+                print(f"  held  category 8 fake adapter refused by its vector: {name}")
+            else:
+                failed.append((f"cat8-fake:{name}", f"not refused by its vector {killer[:12]} (exit {code})"))
 
     total = held + len(failed)
     print(f"\n{held}/{total} negative controls held")

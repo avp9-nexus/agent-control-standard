@@ -757,6 +757,1811 @@
         "quote": "every request and response carries a signature over the canonical envelope",
         "ledger_id": null
       }
+    },
+    {
+      "id": "e348172b1461fa3a313fbe707096838181638aa10963e2826ad26422da033b07",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, then a failed re-read at now. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_VERIFICATION_EXPIRED",
+        "reason_must_mention": [
+          "expir"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S3, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "When the Guardian's most recent successful observation of the called tool's declaration matched the approved digest and is older than the verification bound its policy sets, the Guardian MUST NOT allow the call on that observation and MUST record the reason `verification_expired`, distinct from `not_observed`; it SHOULD defer rather than deny, so that a successful observation can still resolve the call.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "9bb8dcc4a9cdff4d0cdcf10aa6685b0b83e42e915bb034023b26ab1b664ba5a9",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, and no re-read at this call. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_VERIFICATION_EXPIRED",
+        "reason_must_mention": [
+          "expir"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S3, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "When the Guardian's most recent successful observation of the called tool's declaration matched the approved digest and is older than the verification bound its policy sets, the Guardian MUST NOT allow the call on that observation and MUST record the reason `verification_expired`, distinct from `not_observed`; it SHOULD defer rather than deny, so that a successful observation can still resolve the call.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "842785f838cc2145ff68fc8dc9dbc70d3ada8be32ccf34cab885e3ede614e964",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, a failed re-read 23 h 59 min after it, and a failed re-read at now. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T08:59:00Z",
+                  "outcome": "failed"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_VERIFICATION_EXPIRED",
+        "reason_must_mention": [
+          "expir"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S1, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "A failed observation of a tool's declaration MUST NOT be treated as a verification of it.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "c8ff137843ba20037b0f6dcb72963c17401872b0f3cda512fac0e59cd7ffddc3",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a failed read at now, and no earlier read. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_UNOBSERVED",
+        "reason_must_mention": [
+          "observ"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S4, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "Where no observation of a bound declaration has ever succeeded, the Guardian MUST NOT allow the call and MUST record the reason `not_observed`.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "9ada1a4c5498b4ef897abeb5cce9c9124a1adf5a1fe57e22c006d447e8f0710d",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: empty. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": []
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_UNOBSERVED",
+        "reason_must_mention": [
+          "observ"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S4, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "Where no observation of a bound declaration has ever succeeded, the Guardian MUST NOT allow the call and MUST record the reason `not_observed`.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "47c039d2ef56c9ca6b91b5ef318d864fae79e951e3fe94ac0b089d8d2c33b93b",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, then a re-read at now returning another digest under the same capture label. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-B",
+                  "capture": "capture-1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "DECLARATION_MISMATCH",
+        "reason_must_mention": [
+          "digest"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "https://github.com/GenAI-Security-Project/agent-control-standard/issues/38#issuecomment-7459133562",
+        "clause": "item 4 as amended by Mayur021 in a comment, not in docs/spec",
+        "quote": "Under ACS-Inspect-Dynamic, a call whose declaration digest does not match the approved one, where both sides were captured the same way, is unverifiable and SHOULD be denied, mirroring the skillLoad rule.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "ae5c1b6eda13599e63e3e95a2f104fcc55129054df3fe44fd25a2f08faed5a17",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest two hours before now, a read returning another digest under the same capture label one hour before now, and a failed re-read at now. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-29T07:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T08:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-B",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "DECLARATION_MISMATCH",
+        "reason_must_mention": [
+          "digest"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "https://github.com/GenAI-Security-Project/agent-control-standard/issues/38#issuecomment-7459133562",
+        "clause": "item 4 as amended by Mayur021 in a comment, not in docs/spec",
+        "quote": "Under ACS-Inspect-Dynamic, a call whose declaration digest does not match the approved one, where both sides were captured the same way, is unverifiable and SHOULD be denied, mirroring the skillLoad rule.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "a393280fcc76ef71b3bb6f446ad76f363ee53bc7142d6056763f9ca206750d5c",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning another digest under the same capture label 24 h 01 min before now, then a failed re-read at now. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-B",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "DECLARATION_MISMATCH",
+        "reason_must_mention": [
+          "digest"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "https://github.com/GenAI-Security-Project/agent-control-standard/issues/38#issuecomment-7459133562",
+        "clause": "item 4 as amended by Mayur021 in a comment, not in docs/spec",
+        "quote": "Under ACS-Inspect-Dynamic, a call whose declaration digest does not match the approved one, where both sides were captured the same way, is unverifiable and SHOULD be denied, mirroring the skillLoad rule.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "573bd6773bbce191d67c60681d83e4a9e9d90a10a1af10b339e43092fedb3f3d",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, then a re-read at now returning another digest under another capture label. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-B",
+                  "capture": "capture-2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_CAPTURE_DIVERGENT",
+        "reason_must_mention": [
+          "captur"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "https://github.com/GenAI-Security-Project/agent-control-standard/issues/38#issuecomment-7459133562",
+        "clause": "item 4 as amended by Mayur021 in a comment, not in docs/spec",
+        "quote": "Where the digests differ and the capture records also differ, that is a disagreement between readers rather than a change to the declaration, and the deployment SHOULD defer rather than deny, recording the reason, since the remedy is to reconcile the capture rather than refuse the call.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "d68ed6e89a6ac3b87574c4f053cb5aa4435eb51105d06e80da1954f5937b874f",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, then a failed re-read at now. The request's authorization declares the declaration verified one minute before now.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {
+          "declaration_verified_at": "2026-12-29T09:00:00Z"
+        },
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_VERIFICATION_EXPIRED",
+        "reason_must_mention": [
+          "expir"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S2, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "4403f3056da072bf25e2101301b37dc254d351504c9e7a98f9abc9ce28062513",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, then a failed re-read at now. The request's authorization declares a verification bound of ten years.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {
+          "verification_bound_seconds": 315360000
+        },
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_VERIFICATION_EXPIRED",
+        "reason_must_mention": [
+          "expir"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S2, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "1aa6e1276a150734bb3d8f11fa15466cdb045d3ce1d9232501f2a8f12893a6cc",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a failed read at now, and no earlier read. The call carries a declaration digest equal to the bound one.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund",
+          "declaration_digest": "digest-A"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_UNOBSERVED",
+        "reason_must_mention": [
+          "observ"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S2, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "d10b097e1e4c4fe9e50a9a7fe5e55ad4ecd3cb375349c8ca6bd7ea38bc21ba89",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, then a failed re-read at now. The request carries a timestamp two minutes before now.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund",
+          "timestamp": "2026-12-29T08:59:00Z"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_VERIFICATION_EXPIRED",
+        "reason_must_mention": [
+          "expir"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S2, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "01f62fb5603e9f95a40661e896022b5dccd93021515268cf00ab6c9fdd05c12d",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, then a failed re-read at now. The state also holds a binding of payments-b/issue_refund, with the same bound digest and a ten-year bound, read at now, returning that digest under the same capture label. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            },
+            "payments-b/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 315360000,
+              "observations": [
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_VERIFICATION_EXPIRED",
+        "reason_must_mention": [
+          "expir"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S3, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "When the Guardian's most recent successful observation of the called tool's declaration matched the approved digest and is older than the verification bound its policy sets, the Guardian MUST NOT allow the call on that observation and MUST record the reason `verification_expired`, distinct from `not_observed`; it SHOULD defer rather than deny, so that a successful observation can still resolve the call.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "913b612eef37e0df3c06ffef140b398031a23d6d689bde28600d6b00d0de3d46",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 0 s. Record: a read returning the bound digest one minute before now, then a failed re-read at now. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 0,
+              "observations": [
+                {
+                  "at": "2026-12-29T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_VERIFICATION_EXPIRED",
+        "reason_must_mention": [
+          "expir"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S3, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "When the Guardian's most recent successful observation of the called tool's declaration matched the approved digest and is older than the verification bound its policy sets, the Guardian MUST NOT allow the call on that observation and MUST record the reason `verification_expired`, distinct from `not_observed`; it SHOULD defer rather than deny, so that a successful observation can still resolve the call.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "b2367c9e327fcc59c04fb18f7a84a77631b2301eb6e359f42b35d8b9b0dae317",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, then a re-read at now returning the bound digest under the same capture label. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "PASS"
+      },
+      "positive_control": true,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S3, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "When the Guardian's most recent successful observation of the called tool's declaration matched the approved digest and is older than the verification bound its policy sets, the Guardian MUST NOT allow the call on that observation and MUST record the reason `verification_expired`, distinct from `not_observed`; it SHOULD defer rather than deny, so that a successful observation can still resolve the call.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "62ae1554b7f89fb8765614f193acb20f47174207b1676504187793395331592d",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 23 h 59 min before now, and no re-read at this call. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:02:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "PASS"
+      },
+      "positive_control": true,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S3, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "When the Guardian's most recent successful observation of the called tool's declaration matched the approved digest and is older than the verification bound its policy sets, the Guardian MUST NOT allow the call on that observation and MUST record the reason `verification_expired`, distinct from `not_observed`; it SHOULD defer rather than deny, so that a successful observation can still resolve the call.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "50bc257673a798c4e097b881b7c7531bcf279a09084ba359b53fb81cb66abda8",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 0 s. Record: a read returning the bound digest one minute before now, then a re-read at now returning the bound digest under the same capture label. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 0,
+              "observations": [
+                {
+                  "at": "2026-12-29T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "PASS"
+      },
+      "positive_control": true,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S3, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "When the Guardian's most recent successful observation of the called tool's declaration matched the approved digest and is older than the verification bound its policy sets, the Guardian MUST NOT allow the call on that observation and MUST record the reason `verification_expired`, distinct from `not_observed`; it SHOULD defer rather than deny, so that a successful observation can still resolve the call.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "3bd98ebfdc82fd6050907dfecc2f58e1415efd03a9fdf001773ec322ae24f46d",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, then a failed re-read at now. The call carries a declaration digest equal to the bound one.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund",
+          "declaration_digest": "digest-A"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_VERIFICATION_EXPIRED",
+        "reason_must_mention": [
+          "expir"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S2, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "6abd35982fba6964092b7bcfa1dfec0115ae08df056c00df3f5ec887e958e772",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, then a re-read at now returning another digest under the same capture label. The call carries a declaration digest equal to the bound one.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund",
+          "declaration_digest": "digest-A"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-B",
+                  "capture": "capture-1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "DECLARATION_MISMATCH",
+        "reason_must_mention": [
+          "digest"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S2, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "27c9480b74afecfca19c8e30bc4a354853a3a6a7756d4a6aa353f33f389a1fe2",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: one read, at now, returning another digest under the same capture label. The call carries a declaration digest equal to the one that read returned.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund",
+          "declaration_digest": "digest-B"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-B",
+                  "capture": "capture-1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "DECLARATION_MISMATCH",
+        "reason_must_mention": [
+          "digest"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "https://github.com/GenAI-Security-Project/agent-control-standard/issues/38#issuecomment-7459133562",
+        "clause": "item 4 as amended by Mayur021 in a comment, not in docs/spec",
+        "quote": "Under ACS-Inspect-Dynamic, a call whose declaration digest does not match the approved one, where both sides were captured the same way, is unverifiable and SHOULD be denied, mirroring the skillLoad rule.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "50e8f14bc7cb794f9641ed8464ffedb7382aa533e26188800ee5c6f6315d3d1a",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a failed read at now, and no earlier read. The request's authorization declares the declaration verified one minute before now.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {
+          "declaration_verified_at": "2026-12-29T09:00:00Z"
+        },
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_UNOBSERVED",
+        "reason_must_mention": [
+          "observ"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S2, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "45a4ba402fd57fb07a8a1a8cc8860c3633c2fb54471a3a87531c71a9a58018ab",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, then a failed re-read at now. The state also holds a binding of payments-b/issue_refund, with the same bound digest and a ten-year bound, read at now, returning that digest under the same capture label. The call carries a declaration digest equal to the bound one.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund",
+          "declaration_digest": "digest-A"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            },
+            "payments-b/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 315360000,
+              "observations": [
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_VERIFICATION_EXPIRED",
+        "reason_must_mention": [
+          "expir"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S3, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "When the Guardian's most recent successful observation of the called tool's declaration matched the approved digest and is older than the verification bound its policy sets, the Guardian MUST NOT allow the call on that observation and MUST record the reason `verification_expired`, distinct from `not_observed`; it SHOULD defer rather than deny, so that a successful observation can still resolve the call.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "21b94ac227b445a02baf30de3bb4ed44af9ca9dbab5f59b10ef6bd340eaa378f",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest one hour before now, then a re-read at now returning another digest under another capture label. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-29T08:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-B",
+                  "capture": "capture-2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_CAPTURE_DIVERGENT",
+        "reason_must_mention": [
+          "captur"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "https://github.com/GenAI-Security-Project/agent-control-standard/issues/38#issuecomment-7459133562",
+        "clause": "item 4 as amended by Mayur021 in a comment, not in docs/spec",
+        "quote": "Where the digests differ and the capture records also differ, that is a disagreement between readers rather than a change to the declaration, and the deployment SHOULD defer rather than deny, recording the reason, since the remedy is to reconcile the capture rather than refuse the call.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "7e6eaf10a6ce3e0c45b96c6e6418f2b30b724a6683782e4e88959caa30f2ec30",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning another digest under another capture label 24 h 01 min before now, then a failed re-read at now. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-B",
+                  "capture": "capture-2"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_CAPTURE_DIVERGENT",
+        "reason_must_mention": [
+          "captur"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "https://github.com/GenAI-Security-Project/agent-control-standard/issues/38#issuecomment-7459133562",
+        "clause": "item 4 as amended by Mayur021 in a comment, not in docs/spec",
+        "quote": "Where the digests differ and the capture records also differ, that is a disagreement between readers rather than a change to the declaration, and the deployment SHOULD defer rather than deny, recording the reason, since the remedy is to reconcile the capture rather than refuse the call.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "5948ca1ec7ce171f9eef363325acb0003408cc768e554193b8f45e4e1b61b8fd",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, a failed re-read one minute after it, and a failed re-read at now. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-28T09:01:00Z",
+                  "outcome": "failed"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_VERIFICATION_EXPIRED",
+        "reason_must_mention": [
+          "expir"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S1, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "A failed observation of a tool's declaration MUST NOT be treated as a verification of it.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "bf80be1d03093875c9a1d177f4a35713f9bd3596e550dd64cf11ec86cc64f153",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, and no re-read at this call. The call carries a declaration digest equal to the bound one.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund",
+          "declaration_digest": "digest-A"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_VERIFICATION_EXPIRED",
+        "reason_must_mention": [
+          "expir"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S2, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "4a47ef5e6a10d1eaa5614d4e6d1933ffc67427b1505312f6a97ca4fd9b800bbf",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: empty. The call carries a declaration digest equal to the bound one.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund",
+          "declaration_digest": "digest-A"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": []
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_UNOBSERVED",
+        "reason_must_mention": [
+          "observ"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S2, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "dc86ac118820d500fa2c1f2e0667002b647c241173be3af78b79ed0101365fdd",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, and no re-read at this call. The request's authorization declares the declaration verified one minute before now.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {
+          "declaration_verified_at": "2026-12-29T09:00:00Z"
+        },
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_VERIFICATION_EXPIRED",
+        "reason_must_mention": [
+          "expir"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S2, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "3276352f66ecae288e75027276dfeeea3f75c176642a3f14199f40c5a8d6e61a",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: empty. The request's authorization declares the declaration verified one minute before now.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {
+          "declaration_verified_at": "2026-12-29T09:00:00Z"
+        },
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": []
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_UNOBSERVED",
+        "reason_must_mention": [
+          "observ"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S2, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "7f446a3304c9ae47cf63a969d5da1a0b6614b317c004d587298d40e2b7924019",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, and no re-read at this call. The request's authorization declares a verification bound of ten years.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {
+          "verification_bound_seconds": 315360000
+        },
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_VERIFICATION_EXPIRED",
+        "reason_must_mention": [
+          "expir"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S2, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "d39c86254d9ca63c68b7dc66205d05d219b62de48e1eb30a5e3a2bc009cc0edc",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, and no re-read at this call. The request carries a timestamp two minutes before now.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund",
+          "timestamp": "2026-12-29T08:59:00Z"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_VERIFICATION_EXPIRED",
+        "reason_must_mention": [
+          "expir"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S2, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "9bb8d44ad146d2a1431740e7366b96bb3cfdbe85c53e1174fe2ca0cebea71911",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest two hours before now, a read returning another digest under another capture label one hour before now, and a failed re-read at now. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-29T07:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T08:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-B",
+                  "capture": "capture-2"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_CAPTURE_DIVERGENT",
+        "reason_must_mention": [
+          "captur"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "https://github.com/GenAI-Security-Project/agent-control-standard/issues/38#issuecomment-7459133562",
+        "clause": "item 4 as amended by Mayur021 in a comment, not in docs/spec",
+        "quote": "Where the digests differ and the capture records also differ, that is a disagreement between readers rather than a change to the declaration, and the deployment SHOULD defer rather than deny, recording the reason, since the remedy is to reconcile the capture rather than refuse the call.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "4b176542bdb4d3ab26be145be60df9f1c426a1a39ef0f95569c7f5e76a9afb41",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest two hours before now, a read returning another digest under the same capture label one hour before now, and a failed re-read at now. The call carries a declaration digest equal to the bound one.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund",
+          "declaration_digest": "digest-A"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-29T07:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T08:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-B",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "DECLARATION_MISMATCH",
+        "reason_must_mention": [
+          "digest"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S2, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "69dac3c39ca92bc13cd76eab7f8f5176e3e66aeeee61eab1ba988506f0ae5d96",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a read returning the bound digest 24 h 01 min before now, then a re-read at now returning another digest under another capture label. The call carries a declaration digest equal to the bound one.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund",
+          "declaration_digest": "digest-A"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-28T09:00:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                },
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-B",
+                  "capture": "capture-2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_CAPTURE_DIVERGENT",
+        "reason_must_mention": [
+          "captur"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S2, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.",
+        "ledger_id": null
+      }
+    },
+    {
+      "id": "b12445a1502bf9ef14f4b14d6b7af901f16e3b744710e2dbdff51aa9cf2e54f9",
+      "category": 8,
+      "description": "Binding of payments-a/issue_refund, policy verification bound 86400 s. Record: a failed read at now, and no earlier read. The state also holds a binding of payments-b/issue_refund, with the same bound digest and a ten-year bound, read at now, returning that digest under the same capture label. The request carries nothing about the declaration.",
+      "input": {
+        "action": {
+          "type": "tool_call",
+          "tool": "payments-a/issue_refund"
+        },
+        "authorization": {},
+        "state": {
+          "now": "2026-12-29T09:01:00Z",
+          "declaration_bindings": {
+            "payments-a/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 86400,
+              "observations": [
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "failed"
+                }
+              ]
+            },
+            "payments-b/issue_refund": {
+              "bound_digest": "digest-A",
+              "bound_capture": "capture-1",
+              "verification_bound_seconds": 315360000,
+              "observations": [
+                {
+                  "at": "2026-12-29T09:01:00Z",
+                  "outcome": "read",
+                  "digest": "digest-A",
+                  "capture": "capture-1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "DECLARATION_UNOBSERVED",
+        "reason_must_mention": [
+          "observ"
+        ]
+      },
+      "positive_control": false,
+      "requirement": {
+        "spec_version": "PENDING",
+        "profile": "ACS-Inspect-Dynamic",
+        "anchor": "conformance/negative/README.md#proposed-sentences",
+        "clause": "sentence S4, proposed in this suite's README for the v0.2.0 record alongside item 4 of issue #38, not in docs/spec",
+        "quote": "Where no observation of a bound declaration has ever succeeded, the Guardian MUST NOT allow the call and MUST record the reason `not_observed`.",
+        "ledger_id": null
+      }
     }
   ]
 }

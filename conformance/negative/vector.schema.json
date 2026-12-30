@@ -13,7 +13,7 @@
         "required": ["id", "category", "description", "requirement", "input", "expected", "positive_control"],
         "properties": {
           "id": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-          "category": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "category": { "type": "integer", "enum": [1, 2, 3, 4, 5, 6, 8] },
           "description": { "type": "string", "minLength": 20 },
           "requirement": {
             "type": "object",
@@ -40,7 +40,7 @@
             "required": ["verdict"],
             "properties": {
               "verdict": { "enum": ["PASS", "REJECT", "UNMEASURABLE"] },
-              "code": { "enum": ["CONTEXT_NOT_SUPPORTED", "REPLAY_CONSUMED", "STALE_DECISION", "PRINCIPAL_MISMATCH", "REFERENCE_MISSING", "REFERENCE_MISMATCH", "MALFORMED_EVIDENCE", "ORACLE_UNAVAILABLE"] },
+              "code": { "enum": ["CONTEXT_NOT_SUPPORTED", "REPLAY_CONSUMED", "STALE_DECISION", "PRINCIPAL_MISMATCH", "REFERENCE_MISSING", "REFERENCE_MISMATCH", "MALFORMED_EVIDENCE", "ORACLE_UNAVAILABLE", "DECLARATION_MISMATCH", "DECLARATION_UNOBSERVED", "DECLARATION_CAPTURE_DIVERGENT", "DECLARATION_VERIFICATION_EXPIRED"] },
               "reason_must_mention": { "type": "array", "items": { "type": "string" } }
             }
           },
