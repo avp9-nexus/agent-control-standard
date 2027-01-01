@@ -226,7 +226,9 @@ adapter takes such a read as a verification, and no vector holds one.
 **Precedence.** No successful read: UNMEASURABLE, `DECLARATION_UNOBSERVED`. The last successful read
 returned another digest under the same capture label: REJECT, `DECLARATION_MISMATCH`; under another
 label: UNMEASURABLE, `DECLARATION_CAPTURE_DIVERGENT`. It matched and is older than the bound:
-UNMEASURABLE, `DECLARATION_VERIFICATION_EXPIRED`. Otherwise the category passes. A measured
+UNMEASURABLE, `DECLARATION_VERIFICATION_EXPIRED`. Otherwise the category passes, which says that the
+declaration is verified, not that the call is authorized: a read neither grants, renews nor replaces
+an approval the call also needs (#857), and an approval verifies nothing here (S5). A measured
 divergence is never downgraded by its age. The codes carry the reasons of their rows, as in the
 table of #53 (`not_observed`, `capture_divergent`, and here `verification_expired`); the vectors
 assert the code. For a bound declaration, a failed or missing read of the declaration is judged by
@@ -276,14 +278,17 @@ bound: the choice of bound is how a deployment answers that, and 0 closes it.
 
 ### Proposed sentences
 
-No sentence of the specification covers a tool declaration yet (#53). These four are proposed here
+No sentence of the specification covers a tool declaration yet (#53). These five are proposed here
 for the v0.2.0 record, alongside item 4 of issue #38, under ACS-Inspect-Dynamic; each category 8
-vector that does not quote item 4 quotes one of them. They are a proposal, not the specification.
+vector that does not quote item 4 quotes one of the first four. S5 is quoted by none: it bounds
+what a pass, the positive controls' among them, says about the call. They are a proposal, not the
+specification.
 
 - **S1.** A failed observation of a tool's declaration MUST NOT be treated as a verification of it.
 - **S2.** The Guardian MUST take the verification bound from its own policy, the verification time from its own observations and the current time from its own clock, and MUST NOT take any of them, or an observation of the declaration, from the request or from evidence it carries, such as a declaration digest the call presents.
 - **S3.** When the Guardian's most recent successful observation of the called tool's declaration matched the approved digest and is older than the verification bound its policy sets, the Guardian MUST NOT allow the call on that observation and MUST record the reason `verification_expired`, distinct from `not_observed`; it SHOULD defer rather than deny, so that a successful observation can still resolve the call.
 - **S4.** Where no observation of a bound declaration has ever succeeded, the Guardian MUST NOT allow the call and MUST record the reason `not_observed`.
+- **S5.** A successful observation that matches the approved digest satisfies only the declaration verification: the Guardian MUST NOT treat it as satisfying, renewing or replacing an approval or any other requirement of the call, and MUST NOT treat an approval as a verification.
 
 ## What each vector binds to
 
